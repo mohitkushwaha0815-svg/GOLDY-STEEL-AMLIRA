@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goldy Steel Almira - Admin Panel</title>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+        nav {
+            background-color: #333;
+            padding: 1rem;
+        }
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+        nav ul li {
+            margin: 0 1rem;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav ul li a:hover {
+            color: #4CAF50;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        .section {
+            margin-bottom: 2rem;
+        }
+        h2 {
+            color: #4CAF50;
+        }
+        .form-container {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .form-container label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        .form-container input, .form-container select, .form-container textarea {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .form-container button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .form-container button:hover {
+            background-color: #45a049;
+        }
+        .product-list {
+            margin-top: 2rem;
+        }
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .product-card img {
+            max-width: 100px;
+            height: auto;
+            border-radius: 5px;
+        }
+        .product-details {
+            flex-grow: 1;
+            margin-left: 1rem;
+        }
+        .delete-btn, .edit-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 0.5rem;
+        }
+        .delete-btn {
+            background-color: #e74c3c;
+            color: white;
+        }
+        .delete-btn:hover {
+            background-color: #c0392b;
+        }
+        .edit-btn {
+            background-color: #3498db;
+            color: white;
+        }
+        .edit-btn:hover {
+            background-color: #2980b9;
+        }
+        .login-container, .change-password-container {
+            display: none;
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: 2rem auto;
+        }
+        .login-container.active, .change-password-container.active {
+            display: block;
+        }
+        .admin-content {
+            display: none;
+        }
+        .admin-content.active {
+            display: block;
+        }
+        .forgot-password, .change-password-link {
+            display: block;
+            margin-top: 1rem;
+            color: #4CAF50;
+            text-decoration: none;
+        }
+        .forgot-password:hover, .change-password-link:hover {
+            text-decoration: underline;
+        }
+        .logout-btn {
+            background-color: #f39c12;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        .logout-btn:hover {
+            background-color: #e67e22;
+        }
+        .search-container {
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .search-container input {
+            width: 100%;
+            max-width: 400px;
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .no-results {
+            text-align: center;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Goldy Steel Almira - Admin Panel</h1>
+        <p>Manage your products with ease</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#products">Gallery</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <section class="login-container active" id="login-container">
+            <h2>Admin Login</h2>
+            <form id="login-form">
+                <label for="username">Username</label>
+                <input type="text" id="username" required>
+
+                <label for="password">Password</label>
+                <input type="password" id="password" required>
+
+                <button type="submit">Login</button>
+                <a href="#" class="forgot-password" onclick="handleForgotPassword()">Forgot Password?</a>
+            </form>
+        </section>
+
+        <section class="change-password-container" id="change-password-container">
+            <h2>Change Password</h2>
+            <form id="change-password-form">
+                <label for="old-password">Old Password</label>
+                <input type="password" id="old-password" required>
+
+                <label for="new-password">New Password</label>
+                <input type="password" id="new-password" required>
+
+                <label for="confirm-new-password">Confirm New Password</label>
+                <input type="password" id="confirm-new-password" required>
+
+                <button type="submit">Update Password</button>
+                <a href="#" class="change-password-link" onclick="showAdminContent()">Back to Admin Panel</a>
+            </form>
+        </section>
+
+        <section class="admin-content" id="admin-content">
+            <button class="logout-btn" onclick="logout()">Logout</button>
+            <button class="change-password-link" onclick="showChangePassword()">Change Password</button>
+            <section class="section">
+                <h2>Add New Product</h2>
+                <div class="form-container">
+                    <form id="product-form">
+                        <label for="product-name">Product Name</label>
+                        <input type="text" id="product-name" required>
+
+                        <label for="product-description">Description</label>
+                        <textarea id="product-description" required></textarea>
+
+                        <label for="product-price">Price (₹)</label>
+                        <input type="number" id="product-price" required>
+
+                        <label for="product-image">Image URL</label>
+                        <input type="url" id="product-image" required>
+
+                        <label for="product-style">Design Style</label>
+                        <select id="product-style" required>
+                            <option value="Minimalist">Minimalist</option>
+                            <option value="Scandinavian">Scandinavian</option>
+                            <option value="Traditional Indian">Traditional Indian</option>
+                            <option value="Modular">Modular</option>
+                        </select>
+
+                        <button type="submit">Add Product</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2>Edit Product</h2>
+                <div class="form-container" id="edit-product-form-container" style="display: none;">
+                    <form id="edit-product-form">
+                        <input type="hidden" id="edit-product-index">
+                        <label for="edit-product-name">Product Name</label>
+                        <input type="text" id="edit-product-name" required>
+
+                        <label for="edit-product-description">Description</label>
+                        <textarea id="edit-product-description" required></textarea>
+
+                        <label for="edit-product-price">Price (₹)</label>
+                        <input type="number" id="edit-product-price" required>
+
+                        <label for="edit-product-image">Image URL</label>
+                        <input type="url" id="edit-product-image" required>
+
+                        <label for="edit-product-style">Design Style</label>
+                        <select id="edit-product-style" required>
+                            <option value="Minimalist">Minimalist</option>
+                            <option value="Scandinavian">Scandinavian</option>
+                            <option value="Traditional Indian">Traditional Indian</option>
+                            <option value="Modular">Modular</option>
+                        </select>
+
+                        <button type="submit">Update Product</button>
+                        <button type="button" onclick="cancelEdit()">Cancel</button>
+                    </form>
+                </div>
+            </section>
+
+            <section class="section product-list">
+                <h2>Product List</h2>
+                <div class="search-container">
+                    <input type="text" id="admin-search-input" placeholder="Search products by name or description...">
+                </div>
+                <div id="product-list"></div>
+                <p id="admin-no-results" class="no-results" style="display: none;">No products found.</p>
+            </section>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Goldy Steel Almira. All rights reserved.</p>
+        <p>Address: Front of Grandeep Hospital, Samne Ghat, Lanka, Varanasi</p>
+        <p>Contact: 09415287097, 09519032480 | Email: mohitkushwaha0815@gmail.com</p>
+    </footer>
+
+    <script>
+        // Initialize EmailJS with your Public Key (User ID)
+        emailjs.init("YOUR_EMAILJS_USER_ID"); // Replace with your actual Public Key
+
+        // Initialize default admin credentials in localStorage if not set
+        if (!localStorage.getItem('adminCredentials')) {
+            localStorage.setItem('adminCredentials', JSON.stringify({
+                username: 'admin',
+                password: 'goldy123'
+            }));
+        }
+
+        // Check if already logged in
+        const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+        const loginContainer = document.getElementById('login-container');
+        const changePasswordContainer = document.getElementById('change-password-container');
+        const adminContent = document.getElementById('admin-content');
+
+        if (isLoggedIn) {
+            loginContainer.classList.remove('active');
+            changePasswordContainer.classList.remove('active');
+            adminContent.classList.add('active');
+        } else {
+            loginContainer.classList.add('active');
+            changePasswordContainer.classList.remove('active');
+            adminContent.classList.remove('active');
+        }
+
+        // Handle login
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const credentials = JSON.parse(localStorage.getItem('adminCredentials'));
+
+            if (username === credentials.username && password === credentials.password) {
+                localStorage.setItem('isLoggedIn', 'true');
+                loginContainer.classList.remove('active');
+                adminContent.classList.add('active');
+                renderProducts();
+            } else {
+                alert('Invalid username or password. Please use: Username: admin, Password: goldy123');
+            }
+        });
+
+        // Handle forgot password
+        function handleForgotPassword() {
+            const credentials = JSON.parse(localStorage.getItem('adminCredentials'));
+            const templateParams = {
+                to_email: 'mohitkushwaha0815@gmail.com',
+                username: credentials.username,
+                password: credentials.password
+            };
+            emailjs.send('YOUR_SERVICE_ID', 'YOUR_RECOVERY_TEMPLATE_ID', templateParams)
+                .then(() => {
+                    alert('Password recovery email sent to mohitkushwaha0815@gmail.com');
+                }, (error) => {
+                    alert('Failed to send recovery email. Your credentials are: Username: admin, Password: goldy123');
+                    console.error('EmailJS error:', error);
+                });
+        }
+
+        // Handle change password
+        document.getElementById('change-password-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const oldPassword = document.getElementById('old-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmNewPassword = document.getElementById('confirm-new-password').value;
+            const credentials = JSON.parse(localStorage.getItem('adminCredentials'));
+
+            if (oldPassword !== credentials.password) {
+                alert('Old password is incorrect.');
+                return;
+            }
+            if (newPassword !== confirmNewPassword) {
+                alert('New password and confirm password do not match.');
+                return;
+            }
+            if (newPassword.length < 6) {
+                alert('New password must be at least 6 characters long.');
+                return;
+            }
+
+            credentials.password = newPassword;
+            localStorage.setItem('adminCredentials', JSON.stringify(credentials));
+            const templateParams = {
+                to_email: 'mohitkushwaha0815@gmail.com',
+                new_password: newPassword
+            };
+            emailjs.send('YOUR_SERVICE_ID', 'YOUR_PASSWORD_UPDATE_TEMPLATE_ID', templateParams)
+                .then(() => {
+                    alert('Password updated successfully! Confirmation sent to mohitkushwaha0815@gmail.com');
+                    showAdminContent();
+                    this.reset();
+                }, (error) => {
+                    alert('Password updated, but failed to send confirmation email. New password is active.');
+                    console.error('EmailJS error:', error);
+                    showAdminContent();
+                    this.reset();
+                });
+        });
+
+        // Show change password form
+        function showChangePassword() {
+            adminContent.classList.remove('active');
+            changePasswordContainer.classList.add('active');
+        }
+
+        // Show admin content
+        function showAdminContent() {
+            changePasswordContainer.classList.remove('active');
+            adminContent.classList.add('active');
+        }
+
+        // Handle logout
+        function logout() {
+            localStorage.setItem('isLoggedIn', 'false');
+            loginContainer.classList.add('active');
+            changePasswordContainer.classList.remove('active');
+            adminContent.classList.remove('active');
+        }
+
+        // Initialize products array from localStorage or empty array
+        let products = JSON.parse(localStorage.getItem('products')) || [];
+
+        // Function to render product list
+        function renderProducts(searchTerm = '') {
+            const productList = document.getElementById('product-list');
+            const noResults = document.getElementById('admin-no-results');
+            productList.innerHTML = '';
+
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                product.description.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+
+            if (filteredProducts.length === 0) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+                filteredProducts.forEach((product, index) => {
+                    const productCard = document.createElement('div');
+                    productCard.className = 'product-card';
+                    productCard.innerHTML = `
+                        <img src="${product.image}" alt="${product.name}">
+                        <div class="product-details">
+                            <h3>${product.name}</h3>
+                            <p>${product.description}</p>
+                            <p><strong>Price:</strong> ₹${product.price}</p>
+                            <p><strong>Style:</strong> ${product.style}</p>
+                        </div>
+                        <button class="edit-btn" onclick="editProduct(${index})">Edit</button>
+                        <button class="delete-btn" onclick="deleteProduct(${index})">Delete</button>
+                    `;
+                    productList.appendChild(productCard);
+                });
+            }
+        }
+
+        // Function to add a new product
+        document.getElementById('product-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const product = {
+                name: document.getElementById('product-name').value,
+                description: document.getElementById('product-description').value,
+                price: document.getElementById('product-price').value,
+                image: document.getElementById('product-image').value,
+                style: document.getElementById('product-style').value
+            };
+            products.push(product);
+            localStorage.setItem('products', JSON.stringify(products));
+            renderProducts();
+            this.reset();
+        });
+
+        // Function to edit a product
+        function editProduct(index) {
+            const product = products[index];
+            document.getElementById('edit-product-index').value = index;
+            document.getElementById('edit-product-name').value = product.name;
+            document.getElementById('edit-product-description').value = product.description;
+            document.getElementById('edit-product-price').value = product.price;
+            document.getElementById('edit-product-image').value = product.image;
+            document.getElementById('edit-product-style').value = product.style;
+            document.getElementById('edit-product-form-container').style.display = 'block';
+        }
+
+        // Function to update a product
+        document.getElementById('edit-product-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const index = document.getElementById('edit-product-index').value;
+            products[index] = {
+                name: document.getElementById('edit-product-name').value,
+                description: document.getElementById('edit-product-description').value,
+                price: document.getElementById('edit-product-price').value,
+                image: document.getElementById('edit-product-image').value,
+                style: document.getElementById('edit-product-style').value
+            };
+            localStorage.setItem('products', JSON.stringify(products));
+            renderProducts();
+            document.getElementById('edit-product-form-container').style.display = 'none';
+            this.reset();
+        });
+
+        // Function to cancel edit
+        function cancelEdit() {
+            document.getElementById('edit-product-form-container').style.display = 'none';
+            document.getElementById('edit-product-form').reset();
+        }
+
+        // Function to delete a product
+        function deleteProduct(index) {
+            products.splice(index, 1);
+            localStorage.setItem('products', JSON.stringify(products));
+            renderProducts();
+        }
+
+        // Search functionality
+        document.getElementById('admin-search-input').addEventListener('input', function(e) {
+            renderProducts(e.target.value);
+        });
+
+        // Initial render
+        if (isLoggedIn) {
+            renderProducts();
+        }
+    </script>
+</body>
+</html>

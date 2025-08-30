@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Goldy Steel Almira - Stylish Wardrobes for Your Home</title>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+        }
+        header {
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+        nav {
+            background-color: #333;
+            padding: 1rem;
+        }
+        nav ul {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+        nav ul li {
+            margin: 0 1rem;
+        }
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav ul li a:hover {
+            color: #4CAF50;
+        }
+        .hero {
+            background-image: url('placeholder-hero.jpg'); /* Placeholder image URL */
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 5rem 1rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+        .section {
+            margin-bottom: 2rem;
+        }
+        h2 {
+            color: #4CAF50;
+        }
+        ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        li {
+            margin-bottom: 1rem;
+        }
+        .cta {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 1rem 2rem;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 1rem;
+        }
+        .cta:hover {
+            background-color: #45a049;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 1rem;
+        }
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            padding: 1rem;
+        }
+        .product-card img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 5px;
+        }
+        .product-card h3 {
+            margin: 1rem 0;
+            color: #333;
+        }
+        .product-card p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        .contact-form {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        .contact-form label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        .contact-form input, .contact-form textarea {
+            width: 100%;
+            padding: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .contact-form button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .contact-form button:hover {
+            background-color: #45a049;
+        }
+        .search-container {
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .search-container input {
+            width: 100%;
+            max-width: 400px;
+            padding: 0.5rem;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        .no-results {
+            text-align: center;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Goldy Steel Almira</h1>
+        <p>Transform your home with style and comfort</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#products">Gallery</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="admin.html">Admin</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <h2>Goldy Steel Almira: Stylish, Affordable, and Durable</h2>
+        <p>Enhance your home’s comfort, aesthetics, and functionality. Our wardrobes come in wooden or modular designs with spacious storage, anti-scratch finish, easy assembly, and customizable colors/sizes.</p>
+        <a href="#products" class="cta">Browse Collection Now</a>
+    </section>
+
+    <div class="container">
+        <section class="section">
+            <h2>Why Choose Our Wardrobes?</h2>
+            <ul>
+                <li>High-Quality Craftsmanship: Built to last with meticulous attention to detail.</li>
+                <li>Eco-Friendly Materials: Made from sustainable wood, kind to the environment.</li>
+                <li>Space-Saving Designs: Perfect for small homes, store more in less space.</li>
+                <li>Trending Styles: Minimalist, Scandinavian, or Traditional Indian - choose your favorite.</li>
+            </ul>
+            <p>Our wardrobes make your home cozier and more beautiful, whether you're a young professional or a family.</p>
+        </section>
+
+        <section class="section">
+            <h2>Why Goldy Steel Almira?</h2>
+            <p>Our wardrobes are affordable yet durable and stylish. Easy to assemble and match with your home decor. Perfect for any room, big or small.</p>
+            <a href="#discounts" class="cta">Explore Discounts</a>
+            <a href="#contact" class="cta">Contact Support</a>
+        </section>
+
+        <section id="products" class="section">
+            <h2>Our Gallery</h2>
+            <div class="search-container">
+                <input type="text" id="search-input" placeholder="Search products by name or description...">
+            </div>
+            <div id="product-grid" class="product-grid"></div>
+            <p id="no-results" class="no-results" style="display: none;">No products found.</p>
+        </section>
+
+        <section id="contact" class="section">
+            <h2>Contact Us</h2>
+            <p><strong>Address:</strong> Front of Grandeep Hospital, Samne Ghat, Lanka, Varanasi</p>
+            <p><strong>Contact Numbers:</strong> 09415287097, 09519032480</p>
+            <p><strong>Email:</strong> mohitkushwaha0815@gmail.com</p>
+            <div class="contact-form">
+                <form id="contact-form">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" required>
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+
+                    <label for="message">Message</label>
+                    <textarea id="message" required></textarea>
+
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Goldy Steel Almira. All rights reserved.</p>
+        <p>Address: Front of Grandeep Hospital, Samne Ghat, Lanka, Varanasi</p>
+        <p>Contact: 09415287097, 09519032480 | Email: mohitkushwaha0815@gmail.com</p>
+    </footer>
+
+    <script>
+        // Initialize EmailJS with your Public Key (User ID)
+        emailjs.init("YOUR_EMAILJS_USER_ID"); // Replace with your actual Public Key
+
+        // Load products from localStorage
+        let products = JSON.parse(localStorage.getItem('products')) || [];
+
+        // Function to render products
+        function renderProducts(searchTerm = '') {
+            const productGrid = document.getElementById('product-grid');
+            const noResults = document.getElementById('no-results');
+            productGrid.innerHTML = '';
+            
+            const filteredProducts = products.filter(product => 
+                product.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                product.description.toLowerCase().includes(searchTerm.toLowerCase())
+            );
+
+            if (filteredProducts.length === 0) {
+                noResults.style.display = 'block';
+            } else {
+                noResults.style.display = 'none';
+                filteredProducts.forEach(product => {
+                    const productCard = document.createElement('div');
+                    productCard.className = 'product-card';
+                    productCard.innerHTML = `
+                        <img src="${product.image}" alt="${product.name}">
+                        <h3>${product.name}</h3>
+                        <p>${product.description}</p>
+                        <p><strong>Price:</strong> ₹${product.price}</p>
+                        <p><strong>Style:</strong> ${product.style}</p>
+                        <a href="#buy-now" class="cta">Buy Now</a>
+                    `;
+                    productGrid.appendChild(productCard);
+                });
+            }
+        }
+
+        // Contact form submission with EmailJS
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const templateParams = {
+                from_name: document.getElementById('name').value,
+                from_email: document.getElementById('email').value,
+                message: document.getElementById('message').value
+            };
+            emailjs.send('YOUR_SERVICE_ID', 'YOUR_CONTACT_TEMPLATE_ID', templateParams)
+                .then(() => {
+                    alert('Thank you for your message! We will get back to you soon.');
+                    this.reset();
+                }, (error) => {
+                    alert('Failed to send message. Please try again later.');
+                    console.error('EmailJS error:', error);
+                });
+        });
+
+        // Search functionality
+        document.getElementById('search-input').addEventListener('input', function(e) {
+            renderProducts(e.target.value);
+        });
+
+        // Initial render
+        renderProducts();
+    </script>
+</body>
+</html>
